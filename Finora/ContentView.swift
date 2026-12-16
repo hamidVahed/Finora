@@ -17,7 +17,7 @@ struct ContentView: View {
             Text("Finora")
                 .foregroundStyle(FinoraColor.accent)
         }
-        .padding()
+        .padding(FinoraSpacing.large)
     }
 }
 
