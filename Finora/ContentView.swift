@@ -1,0 +1,26 @@
+//
+//  ContentView.swift
+//  Finora
+//
+//  Created by hamid Vahed on 12/15/26.
+//
+
+import SwiftUI
+import FinoraCore
+
+struct ContentView: View {
+    var body: some View {
+        VStack {
+            Image(systemName: "globe")
+                .imageScale(.large)
+                .foregroundStyle(FinoraColor.accent)
+            Text("Finora")
+                .foregroundStyle(FinoraColor.accent)
+        }
+        .padding()
+    }
+}
+
+#Preview {
+    ContentView()
+}
