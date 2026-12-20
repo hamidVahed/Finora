@@ -15,6 +15,7 @@ struct ContentView: View {
                 .imageScale(.large)
                 .foregroundStyle(FinoraColor.accent)
             Text("Finora")
+                .font(FinoraFont.title)
                 .foregroundStyle(FinoraColor.accent)
         }
         .padding(FinoraSpacing.large)
