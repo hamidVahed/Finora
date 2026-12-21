@@ -19,7 +19,7 @@ struct ContentView: View {
                 .foregroundStyle(FinoraColor.accent)
             Text("مدیریت مالی شخصی")
                 .font(FinoraFont.body)
-                .foregroundStyle(FinoraColor.accent)
+                .foregroundStyle(FinoraColor.secondary)
         }
         .padding(FinoraSpacing.large)
     }
