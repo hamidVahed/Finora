@@ -22,12 +22,27 @@
       "kind": "group",
       "path": "Features",
       "children": [
+        {
+          "kind": "group",
+          "path": "Dashboard",
+          "children": [
+            { "kind": "group", "path": "Data" },
+            { "kind": "group", "path": "Domain" },
+            {
+              "kind": "group",
+              "path": "Presentation",
+              "children": [
+                { "path": "DashboardView.swift", "target-membership": [ "Finora/compile-sources" ] },
+              ],
+            },
+          ],
+        },
         { "path": "Reports.swift" },
         { "path": "Untitled.swift" },
         { "path": "Categories.swift" },
         { "path": "Accounts.swift" },
         { "path": "Transactions.swift" },
-        { "path": "Dashboard.swift" },
+        { "path": "Dashboard.swift", "target-membership": [ "Finora/compile-sources" ] },
       ],
     }, {
       "kind": "group",
