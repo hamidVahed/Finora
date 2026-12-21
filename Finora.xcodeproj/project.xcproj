@@ -32,6 +32,7 @@
               "kind": "group",
               "path": "Presentation",
               "children": [
+                { "path": "DashboardState.swift", "target-membership": [ "Finora/compile-sources" ] },
                 { "path": "DashboardView.swift", "target-membership": [ "Finora/compile-sources" ] },
               ],
             },
