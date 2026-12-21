@@ -22,6 +22,8 @@ struct ContentView: View {
                 .foregroundStyle(FinoraColor.secondary)
         }
         .padding(FinoraSpacing.large)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(FinoraColor.background)
     }
 }
 
