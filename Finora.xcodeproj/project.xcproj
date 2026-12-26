@@ -35,6 +35,7 @@
                 { "path": "DashboardState.swift", "target-membership": [ "Finora/compile-sources" ] },
                 { "path": "DashboardView.swift", "target-membership": [ "Finora/compile-sources" ] },
                 { "path": "DashboardIntent.swift", "target-membership": [ "Finora/compile-sources" ] },
+                { "path": "DashboardStore.swift", "target-membership": [ "Finora/compile-sources" ] },
               ],
             },
           ],
