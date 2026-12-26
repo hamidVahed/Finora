@@ -14,11 +14,11 @@ struct FinoraApp: App {
             TabView {
                 DashboardView()
                     .tabItem {
-                        Label("داشبورد", systemImage: "house")
+                        Label("Dashboard", systemImage: "house")
                     }
                 TransactionsView()
                     .tabItem {
-                        Label("تراکنش‌ها", systemImage: "list.bullet")
+                        Label("Transactions", systemImage: "list.bullet")
                     }
             }
         }

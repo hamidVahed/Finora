@@ -11,13 +11,13 @@ final class InMemoryTransactionRepository: TransactionRepository {
     private var transactions: [Transaction] = [
         Transaction(
             id: UUID(),
-            title: "حقوق",
+            title: "Salary",
             amount: 12_000_000,
             isIncome: true
         ),
         Transaction(
             id: UUID(),
-            title: "خرید خانه",
+            title: "Groceries",
             amount: 850_000,
             isIncome: false
         )

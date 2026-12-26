@@ -13,17 +13,21 @@ struct TransactionsView: View {
     @State private var title = ""
     @State private var amountText = ""
     @State private var isIncome = false
+    @State private var errorMessage = ""
 
     var body: some View {
         VStack(spacing: FinoraSpacing.medium) {
-            TextField("عنوان", text: $title)
-            TextField("مبلغ", text: $amountText)
-            Toggle("درآمد", isOn: $isIncome)
+            TextField("Title", text: $title)
+            TextField("Amount", text: $amountText)
+                .keyboardType(.decimalPad)
+            Toggle("Income", isOn: $isIncome)
 
-            Button("ثبت") {
+            Button("Add") {
                 guard let amount = Decimal(string: amountText), !title.isEmpty else {
+                    errorMessage = "Enter a title and a valid amount."
                     return
                 }
+                errorMessage = ""
                 store.send(.add(title: title, amount: amount, isIncome: isIncome))
                 title = ""
                 amountText = ""
@@ -31,7 +35,13 @@ struct TransactionsView: View {
             }
             .font(FinoraFont.body)
             .foregroundStyle(FinoraColor.accent)
-
+            
+            if !errorMessage.isEmpty {
+                Text(errorMessage)
+                    .font(FinoraFont.body)
+                    .foregroundStyle(FinoraColor.secondary)
+            }
+            
             List(store.state.transactions) { transaction in
                 HStack {
                     Text(transaction.title)
@@ -45,7 +55,7 @@ struct TransactionsView: View {
                         Text("-")
                             .foregroundStyle(FinoraColor.secondary)
                     }
-                    Text("\(transaction.amount)")
+                    Text(transaction.amount, format: .number)
                         .font(FinoraFont.body)
                         .foregroundStyle(FinoraColor.secondary)
                 }
