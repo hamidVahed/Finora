@@ -10,17 +10,20 @@ import Observation
 
 @Observable
 final class DashboardStore {
+    private let getSummary = GetDashboardSummaryUseCase()
+    
     private(set) var state = DashboardState(
         title: "Finora",
         subtitle: ""
     )
-
+    
     func send(_ intent: DashboardIntent) {
         switch intent {
         case .onAppear:
+            let summary = getSummary.execute()
             state = DashboardState(
-                title: "Finora",
-                subtitle: "مدیریت مالی شخصی"
+                title: summary.title,
+                subtitle: summary.subtitle
             )
         }
     }

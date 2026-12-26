@@ -27,8 +27,14 @@
           "path": "Dashboard",
           "children": [
             { "kind": "group", "path": "Data" },
-            { "kind": "group", "path": "Domain" },
             {
+              "kind": "group",
+              "path": "Domain",
+              "children": [
+                { "path": "GetDashboardSummaryUseCase.swift", "target-membership": [ "Finora/compile-sources" ] },
+                { "path": "DashboardSummary.swift", "target-membership": [ "Finora/compile-sources" ] },
+              ],
+            }, {
               "kind": "group",
               "path": "Presentation",
               "children": [
