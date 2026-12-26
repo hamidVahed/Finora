@@ -12,13 +12,16 @@ import Observation
 final class DashboardStore {
     private(set) var state = DashboardState(
         title: "Finora",
-        subtitle: "مدیریت مالی شخصی"
+        subtitle: ""
     )
 
     func send(_ intent: DashboardIntent) {
         switch intent {
         case .onAppear:
-            break
+            state = DashboardState(
+                title: "Finora",
+                subtitle: "مدیریت مالی شخصی"
+            )
         }
     }
 }
