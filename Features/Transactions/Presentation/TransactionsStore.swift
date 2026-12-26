@@ -25,13 +25,13 @@ final class TransactionsStore {
         switch intent {
         case .onAppear:
             reload()
-        case .addSample:
+        case .add(let title, let amount, let isIncome):
             addTransaction.execute(
                 Transaction(
                     id: UUID(),
-                    title: "هدیه",
-                    amount: 200_000,
-                    isIncome: true
+                    title: title,
+                    amount: amount,
+                    isIncome: isIncome
                 )
             )
             reload()

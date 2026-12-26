@@ -10,11 +10,24 @@ import FinoraCore
 
 struct TransactionsView: View {
     @State private var store = TransactionsStore()
+    @State private var title = ""
+    @State private var amountText = ""
+    @State private var isIncome = false
 
     var body: some View {
         VStack(spacing: FinoraSpacing.medium) {
-            Button("افزودن نمونه") {
-                store.send(.addSample)
+            TextField("عنوان", text: $title)
+            TextField("مبلغ", text: $amountText)
+            Toggle("درآمد", isOn: $isIncome)
+
+            Button("ثبت") {
+                guard let amount = Decimal(string: amountText), !title.isEmpty else {
+                    return
+                }
+                store.send(.add(title: title, amount: amount, isIncome: isIncome))
+                title = ""
+                amountText = ""
+                isIncome = false
             }
             .font(FinoraFont.body)
             .foregroundStyle(FinoraColor.accent)
