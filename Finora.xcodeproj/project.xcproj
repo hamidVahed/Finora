@@ -24,6 +24,35 @@
       "children": [
         {
           "kind": "group",
+          "path": "Transactions",
+          "children": [
+            {
+              "kind": "group",
+              "path": "Data",
+              "children": [
+                { "path": "InMemoryTransactionRepository.swift", "target-membership": [ "Finora/compile-sources" ] },
+              ],
+            }, {
+              "kind": "group",
+              "path": "Domain",
+              "children": [
+                { "path": "GetTransactionsUseCase.swift", "target-membership": [ "Finora/compile-sources" ] },
+                { "path": "TransactionRepository.swift", "target-membership": [ "Finora/compile-sources" ] },
+                { "path": "Transaction.swift", "target-membership": [ "Finora/compile-sources" ] },
+              ],
+            }, {
+              "kind": "group",
+              "path": "Presentation",
+              "children": [
+                { "path": "TransactionsView.swift", "target-membership": [ "Finora/compile-sources" ] },
+                { "path": "TransactionsStore.swift", "target-membership": [ "Finora/compile-sources" ] },
+                { "path": "TransactionsIntent.swift", "target-membership": [ "Finora/compile-sources" ] },
+                { "path": "TransactionsState.swift", "target-membership": [ "Finora/compile-sources" ] },
+              ],
+            },
+          ],
+        }, {
+          "kind": "group",
           "path": "Dashboard",
           "children": [
             {
