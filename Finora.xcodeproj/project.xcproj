@@ -36,6 +36,7 @@
               "kind": "group",
               "path": "Domain",
               "children": [
+                { "path": "AddTransactionUseCase.swift", "target-membership": [ "Finora/compile-sources" ] },
                 { "path": "GetTransactionsUseCase.swift", "target-membership": [ "Finora/compile-sources" ] },
                 { "path": "TransactionRepository.swift", "target-membership": [ "Finora/compile-sources" ] },
                 { "path": "Transaction.swift", "target-membership": [ "Finora/compile-sources" ] },

@@ -7,4 +7,5 @@
 
 enum TransactionsIntent {
     case onAppear
+    case addSample
 }
