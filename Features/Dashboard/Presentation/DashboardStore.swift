@@ -13,6 +13,9 @@ final class DashboardStore {
     private let getSummary = GetDashboardSummaryUseCase(
         repository: InMemoryDashboardRepository()
     )
+    private let getBalance = GetBalanceUseCase(
+        repository: SharedTransactionRepository.shared
+    )
 
     private(set) var state = DashboardState(
         title: "Finora",
@@ -24,10 +27,11 @@ final class DashboardStore {
         switch intent {
         case .onAppear:
             let summary = getSummary.execute()
+            let balance = getBalance.execute()
             state = DashboardState(
                 title: summary.title,
                 subtitle: summary.subtitle,
-                balanceText: summary.balanceText
+                balanceText: balance.formatted(.number)
             )
         }
     }

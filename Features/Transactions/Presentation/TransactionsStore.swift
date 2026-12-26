@@ -10,7 +10,7 @@ import Observation
 
 @Observable
 final class TransactionsStore {
-    private let repository = InMemoryTransactionRepository()
+    private let repository = SharedTransactionRepository.shared
     private let getTransactions: GetTransactionsUseCase
     private let addTransaction: AddTransactionUseCase
 
