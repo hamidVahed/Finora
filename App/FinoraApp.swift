@@ -11,7 +11,16 @@ import SwiftUI
 struct FinoraApp: App {
     var body: some Scene {
         WindowGroup {
-            DashboardView()
+            TabView {
+                DashboardView()
+                    .tabItem {
+                        Label("داشبورد", systemImage: "house")
+                    }
+                TransactionsView()
+                    .tabItem {
+                        Label("تراکنش‌ها", systemImage: "list.bullet")
+                    }
+            }
         }
     }
 }
