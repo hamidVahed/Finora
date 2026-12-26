@@ -9,7 +9,8 @@ struct InMemoryDashboardRepository: DashboardRepository {
     func fetchSummary() -> DashboardSummary {
         DashboardSummary(
             title: "Finora",
-            subtitle: "مدیریت مالی شخصی"
+            subtitle: "مدیریت مالی شخصی",
+            balanceText: "۱۲٬۵۰۰٬۰۰۰ تومان"
         )
     }
 }

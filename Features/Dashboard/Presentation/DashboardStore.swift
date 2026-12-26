@@ -16,7 +16,8 @@ final class DashboardStore {
 
     private(set) var state = DashboardState(
         title: "Finora",
-        subtitle: ""
+        subtitle: "",
+        balanceText: ""
     )
 
     func send(_ intent: DashboardIntent) {
@@ -25,7 +26,8 @@ final class DashboardStore {
             let summary = getSummary.execute()
             state = DashboardState(
                 title: summary.title,
-                subtitle: summary.subtitle
+                subtitle: summary.subtitle,
+                balanceText: summary.balanceText
             )
         }
     }

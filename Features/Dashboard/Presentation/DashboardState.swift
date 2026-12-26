@@ -8,4 +8,5 @@
 struct DashboardState {
     let title: String
     let subtitle: String
+    let balanceText: String
 }
