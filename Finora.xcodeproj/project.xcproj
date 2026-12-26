@@ -26,11 +26,17 @@
           "kind": "group",
           "path": "Dashboard",
           "children": [
-            { "kind": "group", "path": "Data" },
             {
+              "kind": "group",
+              "path": "Data",
+              "children": [
+                { "path": "InMemoryDashboardRepository.swift", "target-membership": [ "Finora/compile-sources" ] },
+              ],
+            }, {
               "kind": "group",
               "path": "Domain",
               "children": [
+                { "path": "DashboardRepository.swift", "target-membership": [ "Finora/compile-sources" ] },
                 { "path": "GetDashboardSummaryUseCase.swift", "target-membership": [ "Finora/compile-sources" ] },
                 { "path": "DashboardSummary.swift", "target-membership": [ "Finora/compile-sources" ] },
               ],

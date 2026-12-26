@@ -6,10 +6,13 @@
 //
 
 struct GetDashboardSummaryUseCase {
+    private let repository: DashboardRepository
+
+    init(repository: DashboardRepository) {
+        self.repository = repository
+    }
+
     func execute() -> DashboardSummary {
-        DashboardSummary(
-            title: "Finora",
-            subtitle: "مدیریت مالی شخصی"
-        )
+        repository.fetchSummary()
     }
 }

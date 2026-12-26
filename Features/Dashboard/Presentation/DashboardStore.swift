@@ -10,13 +10,15 @@ import Observation
 
 @Observable
 final class DashboardStore {
-    private let getSummary = GetDashboardSummaryUseCase()
-    
+    private let getSummary = GetDashboardSummaryUseCase(
+        repository: InMemoryDashboardRepository()
+    )
+
     private(set) var state = DashboardState(
         title: "Finora",
         subtitle: ""
     )
-    
+
     func send(_ intent: DashboardIntent) {
         switch intent {
         case .onAppear:
