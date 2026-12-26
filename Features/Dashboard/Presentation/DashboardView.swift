@@ -9,26 +9,26 @@ import SwiftUI
 import FinoraCore
 
 struct DashboardView: View {
-    let state = DashboardState(
-        title: "Finora",
-        subtitle: "مدیریت مالی شخصی"
-    )
+    @State private var store = DashboardStore()
 
     var body: some View {
         VStack(spacing: FinoraSpacing.medium) {
             Image(systemName: "globe")
                 .imageScale(.large)
                 .foregroundStyle(FinoraColor.accent)
-            Text(state.title)
+            Text(store.state.title)
                 .font(FinoraFont.title)
                 .foregroundStyle(FinoraColor.accent)
-            Text(state.subtitle)
+            Text(store.state.subtitle)
                 .font(FinoraFont.body)
                 .foregroundStyle(FinoraColor.secondary)
         }
         .padding(FinoraSpacing.large)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(FinoraColor.background)
+        .onAppear {
+            store.send(.onAppear)
+        }
     }
 }
 
