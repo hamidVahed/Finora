@@ -12,4 +12,6 @@ struct Transaction: Identifiable, Codable {
     let title: String
     let amount: Decimal
     let isIncome: Bool
+    let categoryId: UUID?
+    let accountId: UUID?
 }

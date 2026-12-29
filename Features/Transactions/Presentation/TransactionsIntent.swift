@@ -9,5 +9,7 @@ import Foundation
 
 enum TransactionsIntent {
     case onAppear
-    case add(title: String, amount: Decimal, isIncome: Bool)
+    case add(title: String, amount: Decimal, isIncome: Bool, categoryId: UUID?, accountId: UUID?)
+    case delete(id: UUID)
+    case update(Transaction)
 }

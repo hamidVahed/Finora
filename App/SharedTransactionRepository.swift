@@ -6,5 +6,5 @@
 //
 
 enum SharedTransactionRepository {
-    static let shared = InMemoryTransactionRepository()
+    static let shared = FileTransactionRepository()
 }

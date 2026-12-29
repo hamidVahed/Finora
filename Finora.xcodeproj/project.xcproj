@@ -24,18 +24,86 @@
       "children": [
         {
           "kind": "group",
+          "path": "Accounts",
+          "children": [
+            {
+              "kind": "group",
+              "path": "Data",
+              "children": [
+                { "path": "FileAccountRepository.swift", "target-membership": [ "Finora/compile-sources" ] },
+              ],
+            }, {
+              "kind": "group",
+              "path": "Domain",
+              "children": [
+                { "path": "UpdateAccountUseCase.swift", "target-membership": [ "Finora/compile-sources" ] },
+                { "path": "DeleteAccountUseCase.swift", "target-membership": [ "Finora/compile-sources" ] },
+                { "path": "AddAccountUseCase.swift", "target-membership": [ "Finora/compile-sources" ] },
+                { "path": "GetAccountsUseCase.swift", "target-membership": [ "Finora/compile-sources" ] },
+                { "path": "AccountRepository.swift", "target-membership": [ "Finora/compile-sources" ] },
+                { "path": "Account.swift", "target-membership": [ "Finora/compile-sources" ] },
+              ],
+            }, {
+              "kind": "group",
+              "path": "Presentation",
+              "children": [
+                { "path": "AccountsView.swift", "target-membership": [ "Finora/compile-sources" ] },
+                { "path": "AccountsStore.swift", "target-membership": [ "Finora/compile-sources" ] },
+                { "path": "AccountsIntent.swift", "target-membership": [ "Finora/compile-sources" ] },
+                { "path": "AccountsState.swift", "target-membership": [ "Finora/compile-sources" ] },
+              ],
+            },
+          ],
+        }, {
+          "kind": "group",
+          "path": "Categories",
+          "children": [
+            {
+              "kind": "group",
+              "path": "Data",
+              "children": [
+                { "path": "FileCategoryRepository.swift", "target-membership": [ "Finora/compile-sources" ] },
+              ],
+            }, {
+              "kind": "group",
+              "path": "Domain",
+              "children": [
+                { "path": "UpdateCategoryUseCase.swift", "target-membership": [ "Finora/compile-sources" ] },
+                { "path": "DeleteCategoryUseCase.swift", "target-membership": [ "Finora/compile-sources" ] },
+                { "path": "AddCategoryUseCase.swift", "target-membership": [ "Finora/compile-sources" ] },
+                { "path": "GetCategoriesUseCase.swift", "target-membership": [ "Finora/compile-sources" ] },
+                { "path": "CategoryRepository.swift", "target-membership": [ "Finora/compile-sources" ] },
+                { "path": "Category.swift", "target-membership": [ "Finora/compile-sources" ] },
+              ],
+            }, {
+              "kind": "group",
+              "path": "Presentation",
+              "children": [
+                { "path": "CategoriesView.swift", "target-membership": [ "Finora/compile-sources" ] },
+                { "path": "CategoriesStore.swift", "target-membership": [ "Finora/compile-sources" ] },
+                { "path": "CategoriesIntent.swift", "target-membership": [ "Finora/compile-sources" ] },
+                { "path": "CategoriesState.swift", "target-membership": [ "Finora/compile-sources" ] },
+              ],
+            },
+          ],
+        }, {
+          "kind": "group",
           "path": "Transactions",
           "children": [
             {
               "kind": "group",
               "path": "Data",
               "children": [
-                { "path": "InMemoryTransactionRepository.swift", "target-membership": [ "Finora/compile-sources" ] },
+                { "path": "FileTransactionRepository.swift", "target-membership": [ "Finora/compile-sources" ] },
               ],
             }, {
               "kind": "group",
               "path": "Domain",
               "children": [
+                { "path": "ClearAccountFromTransactionsUseCase.swift", "target-membership": [ "Finora/compile-sources" ] },
+                { "path": "ClearCategoryFromTransactionsUseCase.swift", "target-membership": [ "Finora/compile-sources" ] },
+                { "path": "UpdateTransactionUseCase.swift", "target-membership": [ "Finora/compile-sources" ] },
+                { "path": "DeleteTransactionUseCase.swift", "target-membership": [ "Finora/compile-sources" ] },
                 { "path": "AddTransactionUseCase.swift", "target-membership": [ "Finora/compile-sources" ] },
                 { "path": "GetTransactionsUseCase.swift", "target-membership": [ "Finora/compile-sources" ] },
                 { "path": "TransactionRepository.swift", "target-membership": [ "Finora/compile-sources" ] },
@@ -104,6 +172,8 @@
       "kind": "group",
       "path": "App",
       "children": [
+        { "path": "SharedAccountRepository.swift", "target-membership": [ "Finora/compile-sources" ] },
+        { "path": "SharedCategoryRepository.swift", "target-membership": [ "Finora/compile-sources" ] },
         { "path": "SharedTransactionRepository.swift", "target-membership": [ "Finora/compile-sources" ] },
         { "path": "AppCoordinator.swift", "target-membership": [ "Finora/compile-sources" ] },
         { "path": "FinoraApp.swift", "target-membership": [ "Finora/compile-sources" ] },
@@ -296,11 +366,12 @@
     "MTL_FAST_MATH": "YES",
     "ONLY_ACTIVE_ARCH[config=Debug]": "YES",
     "SDKROOT": "iphoneos",
+    "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
     "SWIFT_ACTIVE_COMPILATION_CONDITIONS[config=Debug]": "DEBUG $(inherited)",
     "SWIFT_COMPILATION_MODE[config=Release]": "wholemodule",
     "SWIFT_OPTIMIZATION_LEVEL[config=Debug]": "-Onone",
     "VALIDATE_PRODUCT[config=Release]": "YES",
   },
-  "last-upgrade": "27.2",
+  "last-upgrade": "27.3",
   "last-swift-update": "27.2",
 }

@@ -7,4 +7,6 @@
 
 struct TransactionsState {
     let transactions: [Transaction]
+    let categories: [Category]
+    let accounts: [Account]
 }

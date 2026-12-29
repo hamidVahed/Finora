@@ -20,6 +20,14 @@ struct FinoraApp: App {
                     .tabItem {
                         Label("Transactions", systemImage: "list.bullet")
                     }
+                CategoriesView()
+                    .tabItem {
+                        Label("Categories", systemImage: "tag")
+                    }
+                AccountsView()
+                    .tabItem {
+                        Label("Accounts", systemImage: "creditcard")
+                    }
             }
         }
     }

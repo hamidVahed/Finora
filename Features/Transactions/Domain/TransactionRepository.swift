@@ -2,10 +2,14 @@
 //  TransactionRepository.swift
 //  Finora
 //
-//  Created by hamid Vahed on 12/26/26.
-//
+
+import Foundation
 
 protocol TransactionRepository: AnyObject {
     func fetchTransactions() -> [Transaction]
     func addTransaction(_ transaction: Transaction)
+    func deleteTransaction(id: UUID)
+    func updateTransaction(_ transaction: Transaction)
+    func clearCategory(id: UUID)
+    func clearAccount(id: UUID)
 }
