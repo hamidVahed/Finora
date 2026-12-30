@@ -2,8 +2,6 @@
 //  DashboardStore.swift
 //  Finora
 //
-//  Created by hamid Vahed on 12/26/26.
-//
 
 import Foundation
 import Observation
@@ -16,22 +14,34 @@ final class DashboardStore {
     private let getBalance = GetBalanceUseCase(
         repository: SharedTransactionRepository.shared
     )
-
+    private let getIncome = GetIncomeUseCase(
+        repository: SharedTransactionRepository.shared
+    )
+    private let getExpense = GetExpenseUseCase(
+        repository: SharedTransactionRepository.shared
+    )
+    
     private(set) var state = DashboardState(
         title: "Finora",
         subtitle: "",
-        balanceText: ""
+        balanceText: "",
+        incomeText: "",
+        expenseText: ""
     )
-
+    
     func send(_ intent: DashboardIntent) {
         switch intent {
         case .onAppear:
             let summary = getSummary.execute()
             let balance = getBalance.execute()
+            let income = getIncome.execute()
+            let expense = getExpense.execute()
             state = DashboardState(
                 title: summary.title,
                 subtitle: summary.subtitle,
-                balanceText: balance.formatted(.number)
+                balanceText: balance.formatted(.number),
+                incomeText: income.formatted(.number),
+                expenseText: expense.formatted(.number)
             )
         }
     }

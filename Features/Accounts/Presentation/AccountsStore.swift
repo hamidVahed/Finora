@@ -9,10 +9,12 @@ import Observation
 @Observable
 final class AccountsStore {
     private let repository = SharedAccountRepository.shared
+    private let transactionRepository = SharedTransactionRepository.shared
     private let getAccounts: GetAccountsUseCase
     private let addAccount: AddAccountUseCase
     private let deleteAccount: DeleteAccountUseCase
     private let updateAccount: UpdateAccountUseCase
+    private let clearAccountFromTransactions: ClearAccountFromTransactionsUseCase
 
     private(set) var state = AccountsState(accounts: [])
 
@@ -21,6 +23,9 @@ final class AccountsStore {
         addAccount = AddAccountUseCase(repository: repository)
         deleteAccount = DeleteAccountUseCase(repository: repository)
         updateAccount = UpdateAccountUseCase(repository: repository)
+        clearAccountFromTransactions = ClearAccountFromTransactionsUseCase(
+            repository: transactionRepository
+        )
     }
 
     func send(_ intent: AccountsIntent) {
@@ -38,6 +43,7 @@ final class AccountsStore {
             reload()
         case .delete(let id):
             deleteAccount.execute(id: id)
+            clearAccountFromTransactions.execute(id: id)
             reload()
         case .update(let account):
             let trimmed = account.name.trimmingCharacters(in: .whitespacesAndNewlines)

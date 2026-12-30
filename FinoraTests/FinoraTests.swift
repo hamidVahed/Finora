@@ -2,37 +2,150 @@
 //  FinoraTests.swift
 //  FinoraTests
 //
-//  Created by hamid Vahed on 12/15/26.
-//
 
 import XCTest
 @testable import Finora
 
 final class FinoraTests: XCTestCase {
-
-    override func setUpWithError() throws {
-        // Put setup code here. This method is called before the invocation of each test method in the class.
+    func test_getBalance_whenEmpty_returnsZero() {
+        let mockRepo = MockTransactionRepository(transactions: [])
+        let useCase = GetBalanceUseCase(repository: mockRepo)
+        let balance = useCase.execute()
+        
+        XCTAssertEqual(balance, 0)
     }
 
-    override func tearDownWithError() throws {
-        // Put teardown code here. This method is called after the invocation of each test method in the class.
+    func test_getBalance_withIncomeAndExpense_returnsNetBalance() {
+        let mockRepo = MockTransactionRepository(transactions: [
+            Transaction(
+                id: UUID(),
+                title: "Salary",
+                amount: 1000,
+                isIncome: true,
+                categoryId: nil,
+                accountId: nil
+            ),
+            Transaction(
+                id: UUID(),
+                title: "Coffee",
+                amount: 50,
+                isIncome: false,
+                categoryId: nil,
+                accountId: nil
+            ),
+            Transaction(
+                id: UUID(),
+                title: "Rent",
+                amount: 300,
+                isIncome: false,
+                categoryId: nil,
+                accountId: nil
+            )
+        ])
+        let useCase = GetBalanceUseCase(repository: mockRepo)
+
+        let balance = useCase.execute()
+
+        XCTAssertEqual(balance, 650)
+    }
+    
+    func test_getIncome_withIncomeAndExpense_returnsOnlyIncome() {
+        let mockRepo = MockTransactionRepository(transactions: [
+            Transaction(
+                id: UUID(),
+                title: "Salary",
+                amount: 1000,
+                isIncome: true,
+                categoryId: nil,
+                accountId: nil
+            ),
+            Transaction(
+                id: UUID(),
+                title: "Coffee",
+                amount: 50,
+                isIncome: false,
+                categoryId: nil,
+                accountId: nil
+            ),
+            Transaction(
+                id: UUID(),
+                title: "Rent",
+                amount: 300,
+                isIncome: false,
+                categoryId: nil,
+                accountId: nil
+            )
+        ])
+        let useCase = GetIncomeUseCase(repository: mockRepo)
+
+        let income = useCase.execute()
+
+        XCTAssertEqual(income, 1000)
+    }
+    
+    func test_getExpense_withIncomeAndExpense_returnsOnlyExpense() {
+        let mockRepo = MockTransactionRepository(transactions: [
+            Transaction(
+                id: UUID(),
+                title: "Salary",
+                amount: 1000,
+                isIncome: true,
+                categoryId: nil,
+                accountId: nil
+            ),
+            Transaction(
+                id: UUID(),
+                title: "Coffee",
+                amount: 50,
+                isIncome: false,
+                categoryId: nil,
+                accountId: nil
+            ),
+            Transaction(
+                id: UUID(),
+                title: "Rent",
+                amount: 300,
+                isIncome: false,
+                categoryId: nil,
+                accountId: nil
+            )
+        ])
+        let useCase = GetExpenseUseCase(repository: mockRepo)
+
+        let expense = useCase.execute()
+
+        XCTAssertEqual(expense, 350)
+    }
+    
+}
+
+private final class MockTransactionRepository: TransactionRepository {
+    private var transactions: [Transaction]
+
+    init(transactions: [Transaction]) {
+        self.transactions = transactions
     }
 
-    func testExample() throws {
-        // This is an example of a functional test case.
-        // Use XCTAssert and related functions to verify your tests produce the correct results.
-        // Any test you write for XCTest can be annotated as throws and async.
-        // Mark your test throws to produce an unexpected failure when your test encounters an uncaught error.
-        // Mark your test async to allow awaiting for asynchronous code to complete. Check the results with assertions afterwards.
-        // XCTest Documentation
-        // https://developer.apple.com/documentation/xctest
+    func fetchTransactions() -> [Transaction] {
+        transactions
     }
 
-    func testPerformanceExample() throws {
-        // This is an example of a performance test case.
-        self.measure {
-            // Put the code you want to measure the time of here.
+    func addTransaction(_ transaction: Transaction) {
+        transactions.append(transaction)
+    }
+
+    func deleteTransaction(id: UUID) {
+        transactions.removeAll { $0.id == id }
+    }
+
+    func updateTransaction(_ transaction: Transaction) {
+        guard let index = transactions.firstIndex(where: { $0.id == transaction.id }) else {
+            return
         }
+        transactions[index] = transaction
     }
 
+    func clearCategory(id: UUID) {}
+
+    func clearAccount(id: UUID) {}
 }
